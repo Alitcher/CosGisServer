@@ -5,6 +5,7 @@ import { eventsController } from "./controllers/events.controller";
 import { placesController } from "./controllers/places.controller";
 import { adminController } from "./controllers/admin.controller";
 import { imageController } from "./controllers/image.controller";
+import { geocodeController } from "./controllers/geocode.controller";
 import { d1EventsRepo } from "./repositories/events.repo";
 import { d1PlacesRepo } from "./repositories/places.repo";
 import { translateMissing } from "./services/translate";
@@ -53,6 +54,7 @@ app.route("/", eventsController());
 app.route("/", placesController());
 app.route("/", adminController());
 app.route("/", imageController()); // picture relay for "Share as picture"
+app.route("/", geocodeController()); // address search for the submit forms
 
 export default {
   fetch: app.fetch,
